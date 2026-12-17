@@ -34,6 +34,7 @@
     --raio:16px;
   }
   *{box-sizing:border-box}
+  [hidden]{display:none !important}
   html,body{margin:0;height:100%}
   body{
     font-family:var(--texto);
@@ -176,6 +177,25 @@
   .adesivo input:disabled + span{opacity:.42;cursor:not-allowed;box-shadow:none}
   .outro{margin-top:2px}
   .nota{margin:0;font-size:.92rem;line-height:1.45;color:var(--ouro);font-weight:600}
+
+  /* revelação do kit */
+  .segredo{
+    align-self:flex-start;display:inline-flex;align-items:center;gap:8px;
+    background:var(--rosa);color:#fff;font-weight:800;font-size:.9rem;
+    padding:8px 14px;border-radius:999px;border:3px solid var(--tinta);
+    box-shadow:3px 3px 0 var(--tinta);transform:rotate(-3deg);
+  }
+  .revela{margin:0;display:flex;flex-direction:column;gap:6px}
+  .revela small{font-family:var(--texto);font-weight:600;font-size:1.05rem;color:var(--creme)}
+  .revela strong{
+    font-family:var(--display);font-weight:400;font-size:clamp(2.5rem,12vw,3.3rem);line-height:1;
+    color:var(--ouro);text-shadow:4px 4px 0 var(--rosa);
+  }
+  .tela.frente .revela strong{animation:estoura .7s cubic-bezier(.2,1.7,.4,1) .15s both}
+  @keyframes estoura{from{opacity:0;transform:scale(.55) rotate(-6deg)}to{opacity:1;transform:none}}
+  .historia{margin:0;font-size:1.05rem;line-height:1.55;color:var(--creme)}
+  .historia b,.apoio b{color:var(--ouro)}
+  #confete{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
 
   /* kit: abadá pendurado no cabide + copo + interrogação */
   .vitrine{
@@ -358,7 +378,9 @@
 
   <!-- 3. KIT -->
   <section class="tela" data-tela="kit" data-passo="3" aria-labelledby="t-kit">
-    <h2 id="t-kit">Segura essa, <span data-nome>tu</span>: vem aí o Kit do Coronel</h2>
+    <span class="segredo">🤫 Segredo da Diretoria</span>
+    <h2 id="t-kit" class="revela"><small>Segura essa, <span data-nome>tu</span>…</small><strong>Esse ano tem abadá!</strong></h2>
+    <p class="historia">Ano passado não teve, e muita gente cobrou. A Diretoria ouviu: o Ano II vem com <b>abadá + copo exclusivo</b>. Quase ninguém sabe ainda, então tu é dos primeiros.</p>
     <figure class="vitrine" role="img" aria-label="Abadá pendurado num cabide e copo do Kit do Coronel, ainda escondidos com pontos de interrogação. R$ 50.">
       <svg class="varal" viewBox="0 0 400 60" aria-hidden="true"><path d="M-10 14 Q 200 52 410 10" fill="none" stroke="#F6EEDB" stroke-width="3" stroke-linecap="round"/></svg>
       <div class="cabide" aria-hidden="true">
@@ -372,7 +394,7 @@
       </div>
       <div class="etiqueta" aria-hidden="true">R$ 50<small>abadá + copo</small></div>
     </figure>
-    <p class="apoio">Abadá + copo exclusivo, só pra quem comprar o abadá. Sai por R$ 50, e o modelo ainda é surpresa.</p>
+    <p class="apoio">O kit é só pra quem comprar o abadá e sai por <b>R$ 50</b>. O modelo ainda é surpresa.</p>
     <p class="aviso">Aqui ainda não é a compra. Mais perto da festa, a Diretoria lança outro formulário com o pagamento e o jeito de entregar o abadá. Esse aqui é só pra gente ter noção de quantas pessoas topam.</p>
     <div class="bloco">
       <p class="rotulo" id="r-kit">Tu compraria o teu kit por R$ 50?</p>
@@ -465,8 +487,38 @@
       ultimoPasso = passo;
     }
     window.scrollTo(0, 0);
+    if (tela === "kit") setTimeout(confete, 250);
     const foco = atual.querySelector("h1, h2");
     if (foco) { foco.setAttribute("tabindex", "-1"); foco.focus({ preventScroll: true }); }
+  }
+
+  let confeteFeito = false;
+  function confete() {
+    if (confeteFeito || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    confeteFeito = true;
+    const c = document.createElement("canvas"); c.id = "confete"; document.body.appendChild(c);
+    const dpr = Math.min(devicePixelRatio || 1, 2), W = innerWidth, H = innerHeight;
+    c.width = W * dpr; c.height = H * dpr;
+    const g = c.getContext("2d"); g.scale(dpr, dpr);
+    const cores = ["#F2D21B", "#FF1C86", "#58E2A0", "#FF7A00", "#F6EEDB", "#1137C8"];
+    const pecas = Array.from({ length: 140 }, (_, i) => ({
+      x: W / 2 + (Math.random() - .5) * 60, y: H * .32,
+      vx: (Math.random() - .5) * 13, vy: -Math.random() * 13 - 4,
+      w: 6 + Math.random() * 7, h: 9 + Math.random() * 9,
+      r: Math.random() * 6, vr: (Math.random() - .5) * .35, cor: cores[i % cores.length],
+    }));
+    const inicio = performance.now();
+    (function quadro(t) {
+      const dt = t - inicio;
+      g.clearRect(0, 0, W, H);
+      g.globalAlpha = dt > 1800 ? Math.max(0, 1 - (dt - 1800) / 700) : 1;
+      for (const p of pecas) {
+        p.vy += .32; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+        g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.cor;
+        g.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.r * 2))); g.restore();
+      }
+      if (dt < 2500) requestAnimationFrame(quadro); else c.remove();
+    })(inicio);
   }
 
   function erro(id, msg) {
