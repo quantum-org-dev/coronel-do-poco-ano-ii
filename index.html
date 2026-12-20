@@ -176,17 +176,23 @@
   }
   .adesivo input:focus-visible + span{outline:3px solid var(--folha);outline-offset:3px}
   .adesivo input:disabled + span{opacity:.42;cursor:not-allowed;box-shadow:none}
-  /* cardápio de bebidas com foto */
-  .opcoes.bebidas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-  .opcoes.bebidas .adesivo span{position:relative;flex-direction:column;justify-content:flex-start;gap:6px;height:100%;min-height:0;padding:12px 6px 10px;text-align:center}
-  .opcoes.bebidas .adesivo span::before{position:absolute;top:7px;left:7px;width:18px;height:18px;z-index:1}
-  .opcoes.bebidas .adesivo img,.opcoes.bebidas .soro,.opcoes.bebidas .mais{display:block;width:100%;height:96px;object-fit:contain;filter:drop-shadow(2px 4px 3px rgba(10,30,110,.35))}
-  .opcoes.bebidas .adesivo b{font-weight:800;font-size:.8rem;line-height:1.15}
-  .opcoes.bebidas .adesivo:nth-child(3n+2) input:checked + span{transform:rotate(1.4deg) translate(-1px,-2px)}
-  .opcoes.bebidas .adesivo:nth-child(3n) input:checked + span{transform:rotate(-1deg) translate(-1px,-2px)}
-  .opcoes.bebidas .adesivo input:disabled + span{opacity:1;background:#b9bfcc;border-color:#6b7386;box-shadow:none;filter:grayscale(1)}
-  .opcoes.bebidas .adesivo input:disabled + span img,.opcoes.bebidas .adesivo input:disabled + span svg,.opcoes.bebidas .adesivo input:disabled + span b{opacity:.45}
-  @media (max-width:340px){.opcoes.bebidas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  /* cardápio de bebidas: geladeira */
+  .geladeira{display:block;position:relative;padding:16px 8px 2px;border:3px solid var(--creme);border-radius:22px;background:linear-gradient(180deg,#0b1a62,#081450);box-shadow:inset 0 0 0 6px rgba(255,255,255,.04),6px 6px 0 var(--rosa)}
+  .geladeira::after{content:"";position:absolute;inset:0;border-radius:20px;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.06) 40%,transparent 50%)}
+  .geladeira .linha{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;padding-bottom:8px;margin-bottom:50px;border-bottom:2px solid rgba(200,220,255,.55)}
+  .geladeira .adesivo span{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:0;min-height:0;padding:6px 2px 0;background:none;border:0;box-shadow:none;border-radius:14px;color:var(--creme)}
+  .geladeira .adesivo span::before{display:none}
+  .geladeira .adesivo img,.geladeira .soro,.geladeira .mais{display:block;width:100%;height:96px;object-fit:contain;filter:drop-shadow(2px 6px 4px rgba(0,0,0,.45));transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+  .geladeira .mais{color:var(--creme)}
+  .geladeira .adesivo b{position:absolute;top:calc(100% + 18px);left:0;right:0;font-weight:800;font-size:.76rem;line-height:1.15;text-align:center;transition:color .2s}
+  .geladeira .adesivo input:checked + span,.geladeira .adesivo:nth-child(even) input:checked + span{background:radial-gradient(closest-side,rgba(242,210,27,.5),transparent);transform:none;box-shadow:none}
+  .geladeira .adesivo input:checked + span img,.geladeira .adesivo input:checked + span svg{transform:translateY(-5px)}
+  .geladeira .adesivo input:checked + span b{color:var(--ouro)}
+  .geladeira .adesivo input:checked + span::after{content:"";position:absolute;top:2px;right:8%;width:24px;height:24px;border-radius:50%;border:2px solid var(--creme);background:var(--rosa) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 6.5' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/80% no-repeat}
+  .geladeira .adesivo input:focus-visible + span{outline:3px solid var(--folha);outline-offset:2px}
+  .geladeira .adesivo input:disabled + span{opacity:1;background:none}
+  .geladeira .adesivo input:disabled + span img,.geladeira .adesivo input:disabled + span svg{opacity:.3;filter:grayscale(1)}
+  .geladeira .adesivo input:disabled + span b{opacity:.4}
   .outro{margin-top:2px}
   .nota{margin:0;font-size:.92rem;line-height:1.45;color:var(--ouro);font-weight:600}
 
@@ -497,16 +503,32 @@
     <div class="bloco">
       <p class="rotulo" id="r-beb">O que tu vai querer? Pode marcar mais de uma.</p>
       <p class="nota" id="notaIdade" hidden>Água vai ter no dia pra todo mundo. Se quiser outra coisa sem álcool, marca Outra e escreve. Se não, é só continuar.</p>
-      <fieldset class="opcoes bebidas" aria-labelledby="r-beb" id="listaBebidas">
-        <label class="adesivo"><input type="checkbox" name="bebida" value="Stella Pure Gold" data-alcool><span><img src="stella.webp" alt="" width="121" height="300" loading="lazy"><b>Stella Pure Gold</b></span></label>
-        <label class="adesivo"><input type="checkbox" name="bebida" value="Soro do Coronel 🤫" data-alcool><span><img src="soro.webp" alt="" width="147" height="300" loading="lazy"><b>Soro do Coronel 🤫</b></span></label>
-        <label class="adesivo"><input type="checkbox" name="bebida" value="Heineken" data-alcool><span><img src="heineken.webp" alt="" width="117" height="300" loading="lazy"><b>Heineken</b></span></label>
-        <label class="adesivo"><input type="checkbox" name="bebida" value="Beats Gin & Tropical" data-alcool><span><img src="beats-tropical.webp" alt="" width="139" height="300" loading="lazy"><b>Beats Gin &amp; Tropical</b></span></label>
-        <label class="adesivo"><input type="checkbox" name="bebida" value="Beats Red Mix" data-alcool><span><img src="beats-redmix.webp" alt="" width="137" height="300" loading="lazy"><b>Beats Red Mix</b></span></label>
-        <label class="adesivo"><input type="checkbox" name="bebida" value="Smirnoff Ice" data-alcool><span><img src="smirnoff-ice.webp" alt="" width="140" height="300" loading="lazy"><b>Smirnoff Ice</b></span></label>
-        <label class="adesivo"><input type="checkbox" name="bebida" value="Smirnoff Ice Green Apple" data-alcool><span><img src="smirnoff-greenapple.webp" alt="" width="142" height="300" loading="lazy"><b>Smirnoff Ice Green Apple</b></span></label>
-        <label class="adesivo"><input type="checkbox" name="bebida" value="Smirnoff Ice Raspberry" data-alcool><span><img src="smirnoff-raspberry.webp" alt="" width="142" height="300" loading="lazy"><b>Smirnoff Ice Raspberry</b></span></label>
-        <label class="adesivo"><input type="checkbox" name="bebida" value="__outro__" id="chkOutro"><span><svg class="mais" viewBox="0 0 150 300" aria-hidden="true"><circle cx="75" cy="160" r="52" fill="none" stroke="#0A1E6E" stroke-width="7" stroke-dasharray="16 12"/><path d="M75 130v60M45 160h60" stroke="#0A1E6E" stroke-width="10" stroke-linecap="round"/></svg><b>Outra</b></span></label>
+      <fieldset class="opcoes bebidas geladeira" aria-labelledby="r-beb" id="listaBebidas">
+        <div class="linha">
+          <label class="adesivo"><input type="checkbox" name="bebida" value="Stella Pure Gold" data-alcool><span><img src="stella.webp" alt="" width="121" height="300" loading="lazy"><b>Stella Pure Gold</b></span></label>
+          <label class="adesivo"><input type="checkbox" name="bebida" value="Soro do Coronel 🤫" data-alcool><span><svg class="soro" viewBox="0 0 150 300" aria-hidden="true">
+          <defs><clipPath id="copoSoro"><path d="M30 92 H120 L109 282 Q108 290 100 290 H50 Q42 290 41 282 Z"/></clipPath>
+          <linearGradient id="soroLiq" x1="0" x2="1"><stop offset="0" stop-color="#d4116e"/><stop offset=".45" stop-color="#FF1C86"/><stop offset="1" stop-color="#c90f66"/></linearGradient></defs>
+          <path d="M96 40 L104 36 L84 250" fill="none" stroke="#F6EEDB" stroke-width="7" stroke-linecap="round" opacity=".9"/>
+          <path d="M30 92 H120 L109 282 Q108 290 100 290 H50 Q42 290 41 282 Z" fill="rgba(200,210,255,.18)"/>
+          <g clip-path="url(#copoSoro)"><rect x="20" y="138" width="110" height="160" fill="url(#soroLiq)"/><ellipse cx="75" cy="139" rx="47" ry="6" fill="#ff6fb1"/></g>
+          <path d="M75 196 c-7 -9 -20 -11 -28 -4 c-5 5 -12 5 -16 0 c2 11 15 17 26 11 c8 -4 13 -6 18 -2 c5 -4 10 -2 18 2 c11 6 24 0 26 -11 c-4 5 -11 5 -16 0 c-8 -7 -21 -5 -28 4 z" fill="#F6EEDB"/>
+          <text x="75" y="262" text-anchor="middle" font-family="Bree Serif, Georgia, serif" font-size="58" fill="#F6EEDB">?</text>
+          <path d="M30 92 H120 L109 282 Q108 290 100 290 H50 Q42 290 41 282 Z" fill="none" stroke="#c9d0f5" stroke-width="5" stroke-linejoin="round" opacity=".85"/>
+          <path d="M40 104 L50 272" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".35"/>
+        </svg><b>Soro do Coronel 🤫</b></span></label>
+          <label class="adesivo"><input type="checkbox" name="bebida" value="Heineken" data-alcool><span><img src="heineken.webp" alt="" width="117" height="300" loading="lazy"><b>Heineken</b></span></label>
+        </div>
+        <div class="linha">
+          <label class="adesivo"><input type="checkbox" name="bebida" value="Beats Gin & Tropical" data-alcool><span><img src="beats-tropical.webp" alt="" width="139" height="300" loading="lazy"><b>Beats Gin &amp; Tropical</b></span></label>
+          <label class="adesivo"><input type="checkbox" name="bebida" value="Beats Red Mix" data-alcool><span><img src="beats-redmix.webp" alt="" width="137" height="300" loading="lazy"><b>Beats Red Mix</b></span></label>
+          <label class="adesivo"><input type="checkbox" name="bebida" value="Smirnoff Ice" data-alcool><span><img src="smirnoff-ice.webp" alt="" width="140" height="300" loading="lazy"><b>Smirnoff Ice</b></span></label>
+        </div>
+        <div class="linha">
+          <label class="adesivo"><input type="checkbox" name="bebida" value="Smirnoff Ice Green Apple" data-alcool><span><img src="smirnoff-greenapple.webp" alt="" width="142" height="300" loading="lazy"><b>Smirnoff Ice Green Apple</b></span></label>
+          <label class="adesivo"><input type="checkbox" name="bebida" value="Smirnoff Ice Raspberry" data-alcool><span><img src="smirnoff-raspberry.webp" alt="" width="142" height="300" loading="lazy"><b>Smirnoff Ice Raspberry</b></span></label>
+          <label class="adesivo"><input type="checkbox" name="bebida" value="__outro__" id="chkOutro"><span><svg class="mais" viewBox="0 0 150 300" aria-hidden="true"><circle cx="75" cy="160" r="52" fill="none" stroke="currentColor" stroke-width="7" stroke-dasharray="16 12"/><path d="M75 130v60M45 160h60" stroke="currentColor" stroke-width="10" stroke-linecap="round"/></svg><b>Outra</b></span></label>
+        </div>
       </fieldset>
       <div class="campo outro" id="campoOutro" hidden>
         <label for="outro">Qual?</label>
