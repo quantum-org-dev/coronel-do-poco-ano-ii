@@ -496,9 +496,9 @@
     </div>
     <div class="bloco">
       <p class="rotulo" id="r-beb">O que tu vai querer? Pode marcar mais de uma.</p>
-      <p class="nota" id="notaIdade" hidden>Pra quem tem menos de 18, fica a Água e o que tu escrever em Outra.</p>
+      <p class="nota" id="notaIdade" hidden>Água vai ter no dia pra todo mundo. Se quiser outra coisa sem álcool, marca Outra e escreve. Se não, é só continuar.</p>
       <fieldset class="opcoes bebidas" aria-labelledby="r-beb" id="listaBebidas">
-        <label class="adesivo"><input type="checkbox" name="bebida" value="Água"><span><img src="agua.webp" alt="" width="97" height="300" loading="lazy"><b>Água</b></span></label>
+        <label class="adesivo"><input type="checkbox" name="bebida" value="Stella Pure Gold" data-alcool><span><img src="stella.webp" alt="" width="121" height="300" loading="lazy"><b>Stella Pure Gold</b></span></label>
         <label class="adesivo"><input type="checkbox" name="bebida" value="Soro do Coronel 🤫" data-alcool><span><img src="soro.webp" alt="" width="147" height="300" loading="lazy"><b>Soro do Coronel 🤫</b></span></label>
         <label class="adesivo"><input type="checkbox" name="bebida" value="Heineken" data-alcool><span><img src="heineken.webp" alt="" width="117" height="300" loading="lazy"><b>Heineken</b></span></label>
         <label class="adesivo"><input type="checkbox" name="bebida" value="Beats Gin & Tropical" data-alcool><span><img src="beats-tropical.webp" alt="" width="139" height="300" loading="lazy"><b>Beats Gin &amp; Tropical</b></span></label>
@@ -823,7 +823,7 @@
     },
     bebidas() {
       if (!valor("idade")) { erro("bebidas", "Responde se tu tem 18 anos ou mais."); return false; }
-      if (!$$('input[name="bebida"]:checked').length) { erro("bebidas", "Marca pelo menos uma bebida."); return false; }
+      if (valor("idade") !== "Não" && !$$('input[name="bebida"]:checked').length) { erro("bebidas", "Marca pelo menos uma bebida."); return false; }
       if ($("#chkOutro").checked && !$("#outro").value.trim()) { erro("bebidas", "Escreve qual é a outra bebida."); $("#outro").focus(); return false; }
       erro("bebidas"); return true;
     },
