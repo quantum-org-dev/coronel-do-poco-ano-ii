@@ -184,6 +184,7 @@
   .geladeira .adesivo span::before{display:none}
   .geladeira .adesivo img,.geladeira .soro,.geladeira .mais{display:block;width:100%;height:96px;object-fit:contain;filter:drop-shadow(2px 6px 4px rgba(0,0,0,.45));transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
   .geladeira .mais{color:var(--creme)}
+  .geladeira .adesivo b small{display:block;font-weight:600;font-size:.68rem;opacity:.8}
   .geladeira .adesivo b{position:absolute;top:calc(100% + 18px);left:0;right:0;font-weight:800;font-size:.76rem;line-height:1.15;text-align:center;transition:color .2s}
   .geladeira .adesivo input:checked + span,.geladeira .adesivo:nth-child(even) input:checked + span{background:radial-gradient(closest-side,rgba(242,210,27,.5),transparent);transform:none;box-shadow:none}
   .geladeira .adesivo input:checked + span img,.geladeira .adesivo input:checked + span svg{transform:translateY(-5px)}
@@ -461,10 +462,14 @@
   <!-- QUEM É -->
   <section class="tela" data-tela="quem" aria-labelledby="t-quem">
     <h2 id="t-quem">Pra começar, qual seu nome?</h2>
-    <p class="apoio">É só pra Diretoria saber quem tá dentro.</p>
+    <p class="apoio">É só pra Diretoria saber quem tá dentro e conseguir te chamar.</p>
     <div class="campo">
       <label for="nome">Nome</label>
       <input id="nome" name="nome" autocomplete="given-name" placeholder="Ex.: Malaca" maxlength="60" enterkeyhint="next">
+    </div>
+    <div class="campo">
+      <label for="zap">WhatsApp com DDD</label>
+      <input id="zap" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="81 99999-9999" maxlength="16" enterkeyhint="next">
     </div>
     <p class="erro" id="erro-quem" role="alert"></p>
     <div class="acoes">
@@ -478,9 +483,9 @@
     <h2 id="t-pres">Prazer, <span data-nome>tu</span>! Tu vai no sábado, 30 de janeiro?</h2>
     <fieldset class="opcoes">
       <legend>Presença</legend>
-      <label class="adesivo"><input type="radio" name="presenca" value="Vou com certeza! 🔥"><span>Vou com certeza! 🔥</span></label>
+      <label class="adesivo"><input type="radio" name="presenca" value="Vou com certeza! 🔥"><span>Vou com certeza!</span></label>
       <label class="adesivo"><input type="radio" name="presenca" value="Talvez"><span>Talvez</span></label>
-      <label class="adesivo"><input type="radio" name="presenca" value="Dessa vez não vou"><span>Dessa vez não vou</span></label>
+      <label class="adesivo"><input type="radio" name="presenca" value="Dessa vez não vou"><span>Não vou</span></label>
     </fieldset>
     <p class="erro" id="erro-presenca" role="alert"></p>
     <p class="aviso" id="aviso-presenca" role="status" hidden></p>
@@ -505,8 +510,8 @@
       <p class="nota" id="notaIdade" hidden>Água vai ter no dia pra todo mundo. Se quiser outra coisa sem álcool, marca Outra e escreve. Se não, é só continuar.</p>
       <fieldset class="opcoes bebidas geladeira" aria-labelledby="r-beb" id="listaBebidas">
         <div class="linha">
-          <label class="adesivo"><input type="checkbox" name="bebida" value="Stella Pure Gold" data-alcool><span><img src="stella.webp" alt="" width="121" height="300" loading="lazy"><b>Stella Pure Gold</b></span></label>
-          <label class="adesivo"><input type="checkbox" name="bebida" value="Soro do Coronel 🤫" data-alcool><span><svg class="soro" viewBox="0 0 150 300" aria-hidden="true">
+          <label class="adesivo"><input type="checkbox" name="bebida" value="Cerveja (Heineken / Stella Pure Gold)" data-alcool><span><img src="cerveja.webp" alt="" width="206" height="300" loading="lazy"><b>Cerveja<small>Heineken ou Stella</small></b></span></label>
+          <label class="adesivo"><input type="checkbox" name="bebida" value="Soro do Coronel" data-alcool><span><svg class="soro" viewBox="0 0 150 300" aria-hidden="true">
           <defs><clipPath id="copoSoro"><path d="M30 92 H120 L109 282 Q108 290 100 290 H50 Q42 290 41 282 Z"/></clipPath>
           <linearGradient id="soroLiq" x1="0" x2="1"><stop offset="0" stop-color="#d4116e"/><stop offset=".45" stop-color="#FF1C86"/><stop offset="1" stop-color="#c90f66"/></linearGradient></defs>
           <path d="M96 40 L104 36 L84 250" fill="none" stroke="#F6EEDB" stroke-width="7" stroke-linecap="round" opacity=".9"/>
@@ -516,17 +521,15 @@
           <text x="75" y="262" text-anchor="middle" font-family="Bree Serif, Georgia, serif" font-size="58" fill="#F6EEDB">?</text>
           <path d="M30 92 H120 L109 282 Q108 290 100 290 H50 Q42 290 41 282 Z" fill="none" stroke="#c9d0f5" stroke-width="5" stroke-linejoin="round" opacity=".85"/>
           <path d="M40 104 L50 272" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".35"/>
-        </svg><b>Soro do Coronel 🤫</b></span></label>
-          <label class="adesivo"><input type="checkbox" name="bebida" value="Heineken" data-alcool><span><img src="heineken.webp" alt="" width="117" height="300" loading="lazy"><b>Heineken</b></span></label>
+        </svg><b>Soro do Coronel</b></span></label>
+          <label class="adesivo"><input type="checkbox" name="bebida" value="Smirnoff Ice tradicional" data-alcool><span><img src="smirnoff-ice.webp" alt="" width="140" height="300" loading="lazy"><b>Smirnoff Ice tradicional</b></span></label>
         </div>
         <div class="linha">
-          <label class="adesivo"><input type="checkbox" name="bebida" value="Beats Gin & Tropical" data-alcool><span><img src="beats-tropical.webp" alt="" width="139" height="300" loading="lazy"><b>Beats Gin &amp; Tropical</b></span></label>
-          <label class="adesivo"><input type="checkbox" name="bebida" value="Beats Red Mix" data-alcool><span><img src="beats-redmix.webp" alt="" width="137" height="300" loading="lazy"><b>Beats Red Mix</b></span></label>
-          <label class="adesivo"><input type="checkbox" name="bebida" value="Smirnoff Ice" data-alcool><span><img src="smirnoff-ice.webp" alt="" width="140" height="300" loading="lazy"><b>Smirnoff Ice</b></span></label>
+          <label class="adesivo"><input type="checkbox" name="bebida" value="Smirnoff Ice saborizado" data-alcool><span><img src="smirnoff-sabor.webp" alt="" width="245" height="300" loading="lazy"><b>Smirnoff Ice saborizado</b></span></label>
+          <label class="adesivo"><input type="checkbox" name="bebida" value="Beats tradicional" data-alcool><span><svg class="mais" viewBox="0 0 150 300" aria-hidden="true"><rect x="45" y="70" width="60" height="215" rx="12" fill="#1d63d8" stroke="#F6EEDB" stroke-width="4"/><rect x="50" y="62" width="50" height="14" rx="5" fill="#c9d0f5"/><path d="M52 120h46M52 230h46" stroke="#F6EEDB" stroke-width="4" opacity=".6"/></svg><b>Beats tradicional</b></span></label>
+          <label class="adesivo"><input type="checkbox" name="bebida" value="Beats saborizado" data-alcool><span><img src="beats-sabor.webp" alt="" width="238" height="300" loading="lazy"><b>Beats saborizado</b></span></label>
         </div>
         <div class="linha">
-          <label class="adesivo"><input type="checkbox" name="bebida" value="Smirnoff Ice Green Apple" data-alcool><span><img src="smirnoff-greenapple.webp" alt="" width="142" height="300" loading="lazy"><b>Smirnoff Ice Green Apple</b></span></label>
-          <label class="adesivo"><input type="checkbox" name="bebida" value="Smirnoff Ice Raspberry" data-alcool><span><img src="smirnoff-raspberry.webp" alt="" width="142" height="300" loading="lazy"><b>Smirnoff Ice Raspberry</b></span></label>
           <label class="adesivo"><input type="checkbox" name="bebida" value="__outro__" id="chkOutro"><span><svg class="mais" viewBox="0 0 150 300" aria-hidden="true"><circle cx="75" cy="160" r="52" fill="none" stroke="currentColor" stroke-width="7" stroke-dasharray="16 12"/><path d="M75 130v60M45 160h60" stroke="currentColor" stroke-width="10" stroke-linecap="round"/></svg><b>Outra</b></span></label>
         </div>
       </fieldset>
@@ -619,11 +622,6 @@
           <input type="file" id="comprovante" accept="image/*,application/pdf">
           <span class="anexo-caixa"><span id="anexoTexto">Escolher foto ou PDF do comprovante</span><img id="anexoPrevia" alt="" hidden></span>
         </label>
-        <p class="pix-passo">3. Teu WhatsApp, pra Diretoria confirmar o pedido:</p>
-        <div class="campo">
-          <label class="sr" for="zap">WhatsApp com DDD</label>
-          <input id="zap" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(81) 99999-9999" maxlength="16">
-        </div>
       </div>
     </div>
 
@@ -800,7 +798,8 @@
   });
 
   $("#nome").addEventListener("input", e => { e.target.removeAttribute("aria-invalid"); erro("quem"); });
-  $("#nome").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $('[data-proximo="quem"]').click(); } });
+  $("#nome").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("#zap").focus(); } });
+  $("#zap").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $('[data-proximo="quem"]').click(); } });
 
   // menor de idade: só água e "outra"
   $$('input[name="idade"]').forEach(r => r.addEventListener("change", () => {
@@ -837,6 +836,8 @@
     quem() {
       const nome = $("#nome");
       if (nome.value.trim().length < 2) { nome.setAttribute("aria-invalid", "true"); erro("quem", "Escreve teu nome pra continuar."); nome.focus(); return false; }
+      const zap = $("#zap");
+      if (!/^\d{10,11}$/.test(zap.value.replace(/\D/g, ""))) { zap.setAttribute("aria-invalid", "true"); erro("quem", "Coloca teu WhatsApp com DDD, só números. Ex.: 81 99999-9999."); zap.focus(); return false; }
       erro("quem"); return true;
     },
     presenca() {
@@ -855,7 +856,6 @@
       if (valor("kit") === KIT_AGORA) {
         if (!valor("copo")) { erro("kit", "Escolhe a cor do teu copo: amarelo, verde, azul ou rosa."); return false; }
         if (!arquivo) { erro("kit", "Anexa o comprovante do Pix pra garantir o teu kit."); return false; }
-        if ($("#zap").value.replace(/\D/g, "").length < 10) { $("#zap").setAttribute("aria-invalid", "true"); erro("kit", "Coloca teu WhatsApp com DDD, pra Diretoria confirmar o pedido."); $("#zap").focus(); return false; }
       }
       erro("kit"); return true;
     },
@@ -876,14 +876,14 @@
     const nomeBonito = $("#nome").value.trim().replace(/\s+/g, " ").toLocaleLowerCase("pt-BR")
       .replace(/(^|\s)(\S)/g, (m, a, b) => a + b.toLocaleUpperCase("pt-BR"))
       .replace(/ (Da|De|Do|Das|Dos|E) /g, m => m.toLocaleLowerCase("pt-BR"));
-    const r = { envio_id: novoId(), nome: nomeBonito, presenca: valor("presenca") };
+    const r = { envio_id: novoId(), nome: nomeBonito, zap: $("#zap").value.trim(), presenca: valor("presenca") };
     if (vai) {
       r.maior18 = valor("idade");
       r.bebidas = $$('input[name="bebida"]:checked').map(c => c.value).filter(v => v !== "__outro__");
       r.bebida_outra = $("#chkOutro").checked ? $("#outro").value.trim() : "";
       r.kit = valor("kit");
       r.tamanho = valor("tamanho");
-      if (r.kit === KIT_AGORA) { r.zap = $("#zap").value.trim(); r.copo = valor("copo"); }
+      if (r.kit === KIT_AGORA) r.copo = valor("copo");
     }
     return r;
   }
@@ -996,7 +996,7 @@
     let f = d;
     if (d.length > 2) f = `(${d.slice(0, 2)}) ${d.slice(2)}`;
     if (d.length > 7) f = `(${d.slice(0, 2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}`;
-    zapK.value = f; zapK.removeAttribute("aria-invalid"); erro("kit");
+    zapK.value = f; zapK.removeAttribute("aria-invalid"); erro("quem");
   });
 
   // foto grande vira JPEG de até 2000 px pra subir rápido no 4G
